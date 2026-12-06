@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7e9f2">
+  <title>NEKOMI — little cozy world</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+    :root{--ink:#514253;--muted:#9d899e;--pink:#e99fc4;--deep:#b96e9d;--cream:#fffaf6;--line:#f0dce9;--lav:#e8e1f5;--shadow:0 16px 40px #b887a526}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#f7e9f2}
+    body{min-height:100svh;background:radial-gradient(ellipse at 10% 5%,#fff9fc 0,transparent 38%),linear-gradient(145deg,#f9eaf2,#e9e6f7 70%,#f8e9e5)}
+    button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{outline:3px solid #d38bb8;outline-offset:3px}
+    .shell{width:min(100%,510px);min-height:100svh;margin:auto;padding:env(safe-area-inset-top) 15px calc(92px + env(safe-area-inset-bottom));position:relative;overflow:hidden}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:13px 3px 16px}
+    .brand{display:flex;align-items:center;gap:9px}.brand-mark{width:38px;height:38px;border-radius:14px;background:linear-gradient(145deg,#f8c8df,#d9c9f2);display:grid;place-items:center;font-size:22px;box-shadow:0 5px 14px #bd8bb633}
+    .brand-name{font-weight:900;font-size:19px;letter-spacing:2px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;margin-top:-3px}
+    .wallet{background:#fffaf5c9;border:1px solid #fff;border-radius:18px;padding:8px 12px;display:flex;align-items:center;gap:7px;box-shadow:0 5px 16px #b887a51a;font-weight:900;font-size:14px}
+    .star{color:#e9b65b;font-size:17px}
+    .greeting{padding:2px 4px 13px}.eyebrow{font-size:10px;letter-spacing:2px;color:#b47b9e;font-weight:900;text-transform:uppercase}.greeting h1{font-size:25px;line-height:1.1;margin:5px 0 4px;font-weight:900;letter-spacing:-.6px}.greeting p{margin:0;color:var(--muted);font-size:12px}
+    .room{height:410px;border-radius:29px;position:relative;overflow:hidden;background:linear-gradient(180deg,#dcdcf2 0%,#f5dfea 62%,#f6e6d9 100%);box-shadow:var(--shadow);border:5px solid #fff9}
+    .window{position:absolute;top:25px;left:50%;transform:translateX(-50%);width:154px;height:177px;border:8px solid #fff8;border-radius:80px 80px 13px 13px;background:linear-gradient(180deg,#a9b8df,#f6cfe1 78%);box-shadow:inset 0 0 0 2px #c4b4d8}
+    .window:before{content:"";position:absolute;left:50%;top:0;height:100%;width:5px;background:#fff9;transform:translateX(-50%)}
+    .window:after{content:"";position:absolute;top:55%;left:0;width:100%;height:5px;background:#fff9}
+    .moon{position:absolute;top:22px;right:31px;font-size:24px;filter:drop-shadow(0 2px 5px #fff)}
+    .cloud{position:absolute;top:66px;left:22px;color:#fff9;font-size:25px}
+    .shelf{position:absolute;top:115px;right:18px;width:76px;height:8px;background:#c69db5;border-radius:8px;box-shadow:0 8px 0 #d8b7c8}
+    .plant{position:absolute;right:27px;top:78px;font-size:34px;filter:drop-shadow(0 3px 2px #a97e9944)}
+    .poster{position:absolute;left:24px;top:63px;width:51px;height:65px;border:5px solid #fff9;border-radius:8px;background:linear-gradient(145deg,#f6c6dc,#c9c5e8);display:grid;place-items:center;font-size:22px;transform:rotate(-5deg)}
+    .floor{position:absolute;bottom:0;left:0;right:0;height:112px;background:linear-gradient(180deg,#e7c8c0,#d9b5b5)}
+    .rug{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);width:255px;height:66px;border-radius:50%;background:#f6d9e7;border:4px solid #fff8;box-shadow:inset 0 0 0 5px #eac4d8}
+    .bed{position:absolute;bottom:59px;left:18px;width:142px;height:73px;border-radius:23px 23px 14px 14px;background:#fff0f5;border:5px solid #fff9;box-shadow:0 7px 0 #c99caf}
+    .bed:before{content:"";position:absolute;left:10px;top:8px;width:48px;height:26px;border-radius:13px;background:#e8d8f1}
+    .bed:after{content:"";position:absolute;right:12px;top:13px;width:28px;height:25px;border-radius:50%;background:#f2c4d8}
+    .lamp{position:absolute;bottom:111px;right:34px;font-size:40px;filter:drop-shadow(0 4px 3px #a87e8b44)}
+    .pet-wrap{position:absolute;z-index:3;bottom:71px;left:50%;transform:translateX(-50%);width:132px;height:198px;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;animation:bob 3.5s ease-in-out infinite;filter:drop-shadow(0 8px 6px #8b647b2b)}
+    @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
+    .tail{position:absolute;z-index:-1;right:3px;bottom:24px;width:49px;height:78px;border:13px solid #a98caa;border-left-color:transparent;border-bottom-color:#a98caa;border-radius:50%;transform:rotate(-26deg)}
+    .ears{position:absolute;top:7px;width:102px;height:53px;display:flex;justify-content:space-between;padding:0 4px}
+    .ear{width:39px;height:55px;background:#a98caa;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:15px}
+    .ear:after{content:"";display:block;width:19px;height:31px;background:#edb7d0;clip-path:polygon(50% 0,100% 100%,0 100%);margin:15px auto 0}
+    .head{position:relative;width:108px;height:99px;border-radius:47% 47% 44% 44%;background:#d9c5d9;border:4px solid #fff9;z-index:2}
+    .hair{position:absolute;top:-5px;left:3px;width:96px;height:45px;border-radius:55% 55% 35% 30%;background:#a98caa;clip-path:polygon(0 0,100% 0,96% 65%,76% 45%,61% 100%,43% 53%,22% 90%,13% 48%,0 70%)}
+    .eye{position:absolute;top:53px;width:8px;height:13px;border-radius:50%;background:#66536c}.eye.left{left:27px}.eye.right{right:27px}
+    .blush{position:absolute;top:66px;width:15px;height:7px;border-radius:50%;background:#e9a9c2aa}.blush.left{left:12px}.blush.right{right:12px}
+    .mouth{position:absolute;top:70px;left:50%;width:9px;height:6px;border-bottom:2px solid #86677c;border-radius:50%;transform:translateX(-50%)}
+    .bodypet{width:75px;height:73px;margin-top:-7px;border-radius:28px 28px 18px 18px;background:#f9eef4;border:4px solid #fff9;position:relative}
+    .bodypet:before,.bodypet:after{content:"";position:absolute;bottom:-12px;width:21px;height:23px;border-radius:12px;background:#c4a9c5;border:3px solid #fff9}.bodypet:before{left:5px}.bodypet:after{right:5px}
+    .scarf{position:absolute;top:7px;left:13px;width:43px;height:13px;background:#e7a8c7;border-radius:9px}
+    .pet-label{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:#fffdf8e8;border:1px solid #fff;border-radius:15px;padding:6px 12px;font-size:11px;font-weight:900;white-space:nowrap;box-shadow:0 5px 12px #9e78901c}
+    .room-actions{display:flex;gap:9px;margin-top:12px}
+    .action{flex:1;background:#fffaf5d9;border:1px solid #fff;border-radius:17px;padding:11px 8px;box-shadow:0 5px 14px #b887a51a;font-size:11px;font-weight:800}
+    .action span{display:block;font-size:20px;margin-bottom:3px}
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 3px 10px}.section-head h2{margin:0;font-size:16px;font-weight:900}.section-head small{color:var(--muted);font-size:10px}
+    .nest-card{display:flex;align-items:center;gap:13px;background:#fffaf6d9;border:1px solid #fff;border-radius:21px;padding:13px;box-shadow:0 8px 22px #b887a51a}
+    .egg-art{width:67px;height:78px;flex:none;display:grid;place-items:center;position:relative}
+    .egg-shape{width:48px;height:61px;border-radius:48% 48% 45% 45% / 58% 58% 42% 42%;background:radial-gradient(circle at 32% 24%,#fff 0 9%,transparent 10%),linear-gradient(145deg,#fff8ed,#f7cfe1 60%,#e8d9f5);box-shadow:inset -5px -5px 9px #d3a8c755,0 8px 14px #b88ca333;transform:rotate(-7deg);position:relative}
+    .egg-shape:after{content:"✦";position:absolute;top:20px;left:16px;color:#e6b75d;font-size:13px;text-shadow:9px 12px #fff}
+    .egg-glow{position:absolute;inset:0;border-radius:50%;background:#f6d6e9;filter:blur(18px);opacity:.5}
+    .nest-info{min-width:0;flex:1}.nest-info strong{font-size:13px}.nest-info p{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.4}
+    .mini-btn{background:#f2d7e7;color:#8d5477;padding:9px 12px;border-radius:13px;font-size:11px;font-weight:900;white-space:nowrap}
+    .empty-note{font-size:11px;color:var(--muted);margin-top:7px}
+    .bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,510px);padding:10px 13px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:#fffaf2eF;backdrop-filter:blur(18px);border-top:1px solid #fff;box-shadow:0 -8px 25px #a77b9820}
+    .nav-item{background:transparent;border-radius:15px;padding:6px 2px;color:#a18d9f;font-size:9px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px}
+    .nav-item b{font-size:20px;font-weight:500}.nav-item.active{color:#b76895;background:#f8e7f0}
+    .screen{display:none}.screen.active{display:block}
+    .subpage{background:#fffaf6d9;border:1px solid #fff;border-radius:23px;padding:17px;box-shadow:var(--shadow);margin-top:12px}
+    .subpage h2{margin:0 0 6px;font-size:20px}.subpage p{color:var(--muted);font-size:12px;line-height:1.5;margin:0}
+    .shop-item{display:flex;align-items:center;gap:13px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
+    .shop-item .egg-art{width:58px}.shop-item .nest-info{flex:1}
+    .primary{background:linear-gradient(135deg,#e9a8c8,#c9b5e8);color:white;border-radius:14px;padding:11px 15px;font-size:12px;font-weight:900;box-shadow:0 6px 14px #c58bb833}
+    .pet-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:13px}
+    .pet-tile{background:#fffaf6;border:1px solid #fff;border-radius:17px;padding:13px;text-align:left;min-height:93px}
+    .pet-tile .sil{font-size:26px;display:block;margin-bottom:6px}.pet-tile strong{font-size:11px}.pet-tile small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+    .rarity{color:#b7789c;font-weight:900}
+    .toast{position:fixed;z-index:30;left:50%;bottom:105px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#57485b;color:white;padding:11px 17px;border-radius:16px;font-size:12px;font-weight:800;box-shadow:0 9px 25px #5b455b44;transition:.25s;white-space:nowrap;max-width:90vw}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .modal-backdrop{position:fixed;z-index:40;inset:0;background:#4e3c514d;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal-backdrop.show{display:flex}.modal{width:min(100%,360px);background:#fffaf6;border:1px solid white;border-radius:27px;padding:23px;text-align:center;box-shadow:0 25px 70px #49344a55}
+    .modal .egg-art{margin:0 auto 8px;transform:scale(1.2)}.modal h2{font-size:20px;margin:9px 0 5px}.modal p{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 17px}.modal .primary{width:100%}
+    .countdown{font-weight:900;color:#b46d98;font-size:12px;margin-top:7px}
+    @media(min-width:600px){.shell{padding-top:20px}.bottom-nav{border-radius:23px 23px 0 0}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">✿</div><div><div class="brand-name">NEKOMI</div><div class="brand-sub">A LITTLE COZY WORLD</div></div></div>
+      <div class="wallet"><span class="star">✦</span><span id="starry">500</span><span style="color:#b9a2b5;font-size:10px">STARRY</span></div>
+    </header>
+
+    <section id="roomScreen" class="screen active">
+      <div class="greeting"><div class="eyebrow">your little corner</div><h1>Добро пожаловать домой ♡</h1><p>Здесь всегда кто-то ждёт тебя.</p></div>
+      <div class="room" aria-label="Уютная комната питомца">
+        <div class="window"><div class="moon">☾</div></div><div class="cloud">☁</div><div class="poster">✿</div><div class="plant">🪴</div><div class="shelf"></div>
+        <div class="floor"></div><div class="rug"></div><div class="bed"></div><div class="lamp">🪔</div>
+        <div class="pet-wrap" id="pet" aria-label="Твой котик">
+          <div class="tail"></div><div class="ears"><div class="ear"></div><div class="ear"></div></div>
+          <div class="head"><div class="hair"></div><div class="eye left"></div><div class="eye right"></div><div class="blush left"></div><div class="blush right"></div><div class="mouth"></div></div>
+          <div class="bodypet"><div class="scarf"></div></div>
+        </div>
+        <div class="pet-label" id="petLabel">Незнакомец ♡ · твой первый малыш</div>
+      </div>
+      <div class="room-actions">
+        <button class="action" id="petBtn"><span>♡</span>Погладить</button>
+        <button class="action" id="talkBtn"><span>☁</span>Поговорить</button>
+        <button class="action" id="decorateBtn"><span>✿</span>Украсить</button>
+      </div>
+      <div class="section-head"><h2>Гнёздышко</h2><small>маленькое чудо растёт…</small></div>
+      <div id="nestArea"></div>
+    </section>
+
+    <section id="shopScreen" class="screen">
+      <div class="greeting"><div class="eyebrow">a little surprise</div><h1>Лавка чудес ✧</h1><p>Никогда не знаешь, кто прячется внутри.</p></div>
+      <div class="subpage">
+        <h2>Загадочное яйцо</h2><p>Все яйца выглядят одинаково. Редкость и малыш определяются случайно, а узнать их получится только после вылупления.</p>
+        <div class="shop-item"><div class="egg-art"><div class="egg-glow"></div><div class="egg-shape"></div></div><div class="nest-info"><strong>Mystery Egg</strong><p>Нежная скорлупка, большое приключение.</p><div class="countdown">✦ 100 Starry</div></div><button class="primary" id="buyEgg">Купить</button></div>
+      </div>
+      <div class="subpage"><h2>Как это работает?</h2><p>Поставь яйцо в гнёздышко и дождись вылупления. Таймер идёт даже тогда, когда игра закрыта. Никакой спешки — малыш появится, когда будет готов.</p></div>
+    </section>
+
+    <section id="collectionScreen" class="screen">
+      <div class="greeting"><div class="eyebrow">your discoveries</div><h1>Коллекция ♡</h1><p>Кого ты уже встретила в этом маленьком мире?</p></div>
+      <div class="subpage"><h2 id="collectionCount">0 / 16 найдено</h2><p>Пока здесь много секретов. Каждая встреча — своя история.</p><div class="pet-grid" id="collectionGrid"></div></div>
+    </section>
+
+    <section id="meetScreen" class="screen">
+      <div class="greeting"><div class="eyebrow">together is sweeter</div><h1>Комната встреч ☁</h1><p>Собирай питомцев вместе — даже если они ещё не знакомы.</p></div>
+      <div class="subpage"><div style="font-size:42px;margin-bottom:8px">🫖 ✨ 🧸</div><h2>Пока тихо и уютно</h2><p>Когда у тебя появится больше малышей, сюда можно будет пригласить их на чай, игры и неожиданные знакомства.</p></div>
+    </section>
+
+    <section id="profileScreen" class="screen">
+      <div class="greeting"><div class="eyebrow">your tiny universe</div><h1>Мой уголок ♡</h1><p>Твоя маленькая история в NEKOMI.</p></div>
+      <div class="subpage"><h2>Хранительница NEKOMI</h2><p>Коллекционируй звёздочки, заботься о малышах и открывай новые уютные места.</p><div style="display:flex;justify-content:space-between;margin-top:18px;font-size:12px"><span>Найдено питомцев</span><strong id="profilePets">0 / 16</strong></div><div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px"><span>Яйца в гнёздышке</span><strong id="profileEggs">0</strong></div></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Главная навигация">
+    <button class="nav-item active" data-screen="roomScreen"><b>⌂</b>Комната</button>
+    <button class="nav-item" data-screen="shopScreen"><b>✧</b>Лавка</button>
+    <button class="nav-item" data-screen="collectionScreen"><b>♡</b>Коллекция</button>
+    <button class="nav-item" data-screen="meetScreen"><b>☁</b>Встречи</button>
+    <button class="nav-item" data-screen="profileScreen"><b>☺</b>Профиль</button>
+  </nav>
+  <div class="toast" id="toast"></div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modalContent"></div></div>
+
+<script>
+(() => {
+  const KEY = 'nekomi_save_v1';
+  const roster = [
+    {name:'Dr. Ratio',rarity:'Обычный'},{name:'March 7th',rarity:'Обычный'},{name:'Topaz',rarity:'Обычный'},{name:'Yao Guang',rarity:'Обычный'},{name:'Cipher',rarity:'Обычный'},
+    {name:'Dan Heng • Permansor Terrae',rarity:'Необычный'},{name:'Robin',rarity:'Необычный'},{name:'Mydei',rarity:'Необычный'},{name:'Stelle',rarity:'Необычный'},{name:'Caelus',rarity:'Необычный'},
+    {name:'Blade',rarity:'Редкий'},{name:'Sunday',rarity:'Редкий'},{name:'Aventurine',rarity:'Редкий'},
+    {name:'Kafka',rarity:'Эпический'},{name:'Phainon',rarity:'Эпический'},{name:'Acheron',rarity:'Легендарный'}
+  ];
+  const weights = [['Обычный',45],['Необычный',28],['Редкий',17],['Эпический',8],['Легендарный',2]];
+  const defaultSave = {starry:500,eggs:[],pets:[],firstVisit:true};
+  let save;
+  try { save = {...defaultSave,...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch { save = {...defaultSave}; }
+  const persist = () => localStorage.setItem(KEY, JSON.stringify(save));
+  const $ = id => document.getElementById(id);
+  const toast = message => { const el=$('toast'); el.textContent=message; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),2300); };
+  const chooseRarity = () => { let n=Math.random()*100; for(const [r,w] of weights){n-=w;if(n<0)return r;} return 'Обычный'; };
+  const choosePet = rarity => { const list=roster.filter(p=>p.rarity===rarity); return list[Math.floor(Math.random()*list.length)]; };
+  const fmt = ms => { const s=Math.max(0,Math.ceil(ms/1000)); const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60; return h ? h+'ч '+m+'м' : m+'м '+String(sec).padStart(2,'0')+'с'; };
+  function updateWallet(){ $('starry').textContent=save.starry; $('profilePets').textContent=save.pets.length+' / 16'; $('profileEggs').textContent=save.eggs.length; }
+  function renderNest(){
+    const area=$('nestArea');
+    if(!save.eggs.length){area.innerHTML='<div class="nest-card"><div class="egg-art"><div class="egg-shape"></div></div><div class="nest-info"><strong>Гнёздышко пока пустое</strong><p>В лавке тебя ждёт загадочное яйцо.</p></div><button class="mini-btn" data-go-shop>В лавку</button></div>';area.querySelector('[data-go-shop]').onclick=()=>showScreen('shopScreen');return;}
+    const egg=save.eggs[0],left=egg.readyAt-Date.now(),ready=left<=0;
+    area.innerHTML='<div class="nest-card"><div class="egg-art"><div class="egg-glow"></div><div class="egg-shape" style="'+(ready?'animation:eggPulse 1.1s infinite':'')+'"></div></div><div class="nest-info"><strong>'+(ready?'Кажется, кто-то просыпается!':'Твоё загадочное яйцо')+'</strong><p>'+(ready?'Оно готово. Самое время познакомиться!':'Малыш спокойно растёт внутри. Можно вернуться позже.')+'</p><div class="countdown" id="eggTimer">'+(ready?'Готово к вылуплению ✨':'Осталось '+fmt(left))+'</div></div><button class="mini-btn" id="eggAction">'+(ready?'Вылупить':'Проверить')+'</button></div>';
+    $('eggAction').onclick=()=>{if(Date.now()>=egg.readyAt)hatchEgg(egg);else toast('Ещё немножко терпения ♡');};
+  }
+  function showScreen(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
+    document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));
+    if(id==='collectionScreen')renderCollection(); updateWallet();
+  }
+  function renderCollection(){
+    $('collectionCount').textContent=save.pets.length+' / 16 найдено';
+    const found=new Set(save.pets.map(p=>p.name));
+    $('collectionGrid').innerHTML=roster.map(p=>{const yes=found.has(p.name);return '<div class="pet-tile"><span class="sil">'+(yes?'🐾':'✧')+'</span><strong>'+(yes?p.name:'???')+'</strong><small class="rarity">'+(yes?p.rarity:'Неизвестная редкость')+'</small></div>';}).join('');
+  }
+  function buyEgg(){
+    if(save.eggs.length){toast('В гнёздышке уже ждёт яйцо ♡');showScreen('roomScreen');return;}
+    if(save.starry<100){toast('Пока не хватает Starry ✧');return;}
+    save.starry-=100;
+    const rarity=chooseRarity();
+    const duration=10*60*1000;
+    const egg={id:Date.now(),rarity,readyAt:Date.now()+duration};
+    save.eggs.push(egg);persist();updateWallet();renderNest();toast('Яйцо отправилось в гнёздышко! ♡');showScreen('roomScreen');
+  }
+  function hatchEgg(egg){
+    if(Date.now()<egg.readyAt)return;
+    const pet=choosePet(egg.rarity);
+    save.pets.push({name:pet.name,rarity:pet.rarity,foundAt:Date.now()});
+    save.eggs=save.eggs.filter(e=>e.id!==egg.id);persist();renderNest();updateWallet();renderCollection();
+    $('modalContent').innerHTML='<div class="egg-art"><div class="egg-glow"></div><div class="egg-shape"></div></div><div class="eyebrow">a new friend!</div><h2>Ты встретила '+pet.name+'! ♡</h2><p>Редкость: <strong>'+pet.rarity+'</strong><br>В твоём маленьком мире стало на одного друга больше.</p><button class="primary" id="closeReveal">Ура, привет! ♡</button>';
+    $('modalBackdrop').classList.add('show');$('closeReveal').onclick=()=>$('modalBackdrop').classList.remove('show');
+    $('petLabel').textContent=pet.name+' ♡ · новый малыш';
+    toast('Новое знакомство! ✨');
+  }
+  document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.screen)));
+  $('buyEgg').addEventListener('click',buyEgg);
+  $('petBtn').addEventListener('click',()=>{ $('pet').animate([{transform:'translate(-50%,0) scale(1)'},{transform:'translate(-50%,-12px) scale(1.04)'},{transform:'translate(-50%,0) scale(1)'}],{duration:520});toast('Мур-мур… кажется, ему приятно ♡');});
+  $('talkBtn').addEventListener('click',()=>toast('Малыш тихонько мяукнул в ответ ☁'));
+  $('decorateBtn').addEventListener('click',()=>toast('Скоро здесь появятся обои и мебель ✿'));
+  $('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))$('modalBackdrop').classList.remove('show');});
+  renderNest();updateWallet();renderCollection();
+  // Absolute timestamps make incubation continue while the game or device is closed.
+  setInterval(()=>{if(save.eggs.length){const egg=save.eggs[0];const left=egg.readyAt-Date.now();const timer=$('eggTimer');if(timer){timer.textContent=left<=0?'Готово к вылуплению ✨':'Осталось '+fmt(left);const btn=$('eggAction');if(btn&&left<=0)btn.textContent='Вылупить';} }},1000);
+  if(save.firstVisit){save.firstVisit=false;persist();}
+})();
+</script>
+</body>
+</html>
