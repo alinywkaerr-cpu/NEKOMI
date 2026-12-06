@@ -36,7 +36,7 @@ main{flex:1;min-height:0;position:relative}.screen{display:none;height:100%;min-
 @keyframes twinkle{50%{opacity:.25;transform:scale(.75) rotate(25deg)}}
 .pet-anchor{position:absolute;left:50%;bottom:13%;width:min(63%,260px);height:73%;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 12px 9px #24162e66);animation:float 4s ease-in-out infinite;z-index:3}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
-.pet-svg{height:100%;width:100%;overflow:visible}.pet-anchor.happy{animation:hop .55s ease}.pet-anchor.sleepy{animation:snooze 3s ease-in-out infinite}
+.pet-svg{height:100%;width:100%;overflow:visible}.expression{display:none}.expression.calm{display:block}.pet-anchor.happy{animation:hop .55s ease}.pet-anchor.sleepy{animation:snooze 3s ease-in-out infinite}
 @keyframes hop{50%{translate:0 -20px;rotate:4deg}}@keyframes snooze{50%{translate:0 2px;scale:.98}}
 .pet-tag{position:absolute;z-index:4;bottom:5%;left:50%;transform:translateX(-50%);white-space:nowrap;border:1px solid #fff8;background:#2c2348d9;border-radius:30px;padding:6px 13px;font-size:10px;font-weight:900;box-shadow:0 5px 18px #21142c55}
 .speech{position:absolute;z-index:5;left:50%;top:49%;transform:translate(-50%,-100%);padding:8px 13px;border-radius:17px 17px 17px 4px;background:#fff8f1;color:#57425f;font-size:11px;font-weight:900;white-space:nowrap;box-shadow:0 5px 18px #21142c33;opacity:0;transition:.2s}.speech.show{opacity:1;transform:translate(-50%,-115%)}
@@ -155,7 +155,11 @@ const weights=[['Обычный',45],['Необычный',28],['Редкий',1
 const $=id=>document.getElementById(id);
 const base={starry:500,eggs:[],pets:[],v:2};
 let save;
-try{const old=JSON.parse(localStorage.getItem(KEY)||'null');save=old&&old.v===2?{...base,...old}:{...base};}catch{save={...base};}
+try{
+ const current=JSON.parse(localStorage.getItem(KEY)||'null');
+ const previous=JSON.parse(localStorage.getItem('nekomi_save_v1')||'null');
+ save=current&&current.v===2?{...base,...current}:previous?{...base,starry:Number(previous.starry??500),eggs:Array.isArray(previous.eggs)?previous.eggs:[],pets:Array.isArray(previous.pets)?previous.pets:[]}: {...base};
+}catch{save={...base};}
 const persist=()=>localStorage.setItem(KEY,JSON.stringify(save));
 const toast=msg=>{const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)};
 const fmt=ms=>{let s=Math.max(0,Math.ceil(ms/1000)),m=Math.floor(s/60),r=s%60;return m+'м '+String(r).padStart(2,'0')+'с'};
@@ -176,8 +180,9 @@ $('playBtn').onclick=()=>{expression('happy','Ставлю на свою уда�
 $('meetInvite').onclick=()=>{expression('happy','Я уже здесь. А где остальные?');toast('Авантюрин ждёт новых знакомых ♡')};
 $('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('show')};
 update();renderCollection();
-setInterval(()=>{if(save.eggs.length){renderNest();if(save.eggs[0].readyAt<=Date.now()&&!document.hidden)toast('Твоё яйцо готово к вылуплению! ✨')}},15000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){update();if(save.eggs[0]&&save.eggs[0].readyAt<=Date.now())toast('Ты вернулась! Яйцо уже готово ♡')}});
+let notifiedEggId=null;
+setInterval(()=>{if(save.eggs.length){renderNest();const egg=save.eggs[0];if(egg.readyAt<=Date.now()&&!document.hidden&&notifiedEggId!==egg.id){notifiedEggId=egg.id;toast('Твоё яйцо готово к вылуплению! ✨')}}},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){update();const egg=save.eggs[0];if(egg&&egg.readyAt<=Date.now()&&notifiedEggId!==egg.id){notifiedEggId=egg.id;toast('Ты вернулась! Яйцо уже готово ♡')}}});
 })();
 </script>
 </body></html>
