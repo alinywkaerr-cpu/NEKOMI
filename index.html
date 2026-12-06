@@ -80,6 +80,43 @@
     .modal .egg-art{margin:0 auto 8px;transform:scale(1.2)}.modal h2{font-size:20px;margin:9px 0 5px}.modal p{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 17px}.modal .primary{width:100%}
     .countdown{font-weight:900;color:#b46d98;font-size:12px;margin-top:7px}
     @media(min-width:600px){.shell{padding-top:20px}.bottom-nav{border-radius:23px 23px 0 0}}
+
+    /* Game-like fixed viewport: no free page scrolling */
+    html,body{width:100%;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
+    body{position:fixed;inset:0}
+    .shell{height:100dvh;min-height:0;max-height:100dvh;overflow:hidden;padding:0 15px calc(78px + env(safe-area-inset-bottom))}
+    .screen{height:100%;min-height:0;overflow:hidden}
+    .screen.active{display:flex;flex-direction:column;min-height:0}
+    .topbar{flex:none;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px}
+    .greeting{flex:none;padding-bottom:10px}
+    .greeting h1{font-size:clamp(20px,5.8vw,25px)}
+    .room{height:clamp(285px,43svh,370px);min-height:0;flex:none}
+    .room-actions{flex:none;margin-top:9px}
+    .action{padding:8px 6px}
+    .action span{font-size:18px;margin-bottom:1px}
+    .section-head{flex:none;margin:13px 3px 8px}
+    .nest-card{flex:none;padding:9px 11px;gap:9px}
+    .nest-card .egg-art{width:54px;height:62px}
+    .nest-card .egg-shape{transform:scale(.88) rotate(-7deg)}
+    .nest-info p{font-size:10px}
+    .bottom-nav{height:calc(68px + env(safe-area-inset-bottom));padding:7px 12px calc(7px + env(safe-area-inset-bottom))}
+    .subpage{max-height:calc(100% - 96px);overflow-y:auto;overscroll-behavior:contain}
+    .screen:not(#roomScreen).active{padding-bottom:8px}
+    @media(max-height:740px){
+      .room{height:36svh;min-height:245px}
+      .greeting{padding-bottom:7px}
+      .section-head{margin-top:8px}
+      .room-actions{margin-top:7px}
+      .action{padding:6px 5px}
+    }
+    @media(max-height:650px){
+      .room{height:32svh;min-height:205px}
+      .pet-wrap{transform:translateX(-50%) scale(.82);transform-origin:bottom center}
+      .floor{height:82px}
+      .rug{bottom:15px}
+      .bed{bottom:43px}
+      .lamp{bottom:84px}
+    }
   </style>
 </head>
 <body>
