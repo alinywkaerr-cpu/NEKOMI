@@ -117,7 +117,21 @@
       .bed{bottom:43px}
       .lamp{bottom:84px}
     }
-  </style>
+
+    /* Aventurine's first proper NEKOMI character model */
+    .aventurine-stage{position:absolute;z-index:3;bottom:18px;left:50%;transform:translateX(-50%);width:min(76%,270px);height:300px;display:flex;align-items:flex-end;justify-content:center;animation:petFloat 3.8s ease-in-out infinite;filter:drop-shadow(0 10px 9px #60456b38)}
+    .aventurine-model{width:100%;height:100%;overflow:visible}
+    .tail-sway{transform-origin:278px 320px;animation:tailSway 3s ease-in-out infinite}
+    @keyframes petFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+    @keyframes tailSway{0%,100%{rotate:-2deg}50%{rotate:5deg}}
+    .eyes-happy,.eyes-surprised{display:none}
+    .face-happy .eyes-calm,.face-surprised .eyes-calm{display:none}
+    .face-happy .eyes-happy,.face-surprised .eyes-surprised{display:block}
+    .pet-nameplate{position:absolute;bottom:0;left:50%;transform:translateX(-50%);padding:5px 13px;border:1px solid #fff;background:#fffaf0e8;border-radius:20px;white-space:nowrap;font-size:11px;font-weight:900;box-shadow:0 4px 12px #9e78901c}
+    .pet-nameplate span{color:#d6ad61}
+    @media(max-height:740px){.aventurine-stage{height:250px;bottom:5px}}
+    @media(max-height:650px){.aventurine-stage{height:210px;bottom:0}}
+\n  </style>
 </head>
 <body>
   <main class="shell">
@@ -131,12 +145,75 @@
       <div class="room" aria-label="Уютная комната питомца">
         <div class="window"><div class="moon">☾</div></div><div class="cloud">☁</div><div class="poster">✿</div><div class="plant">🪴</div><div class="shelf"></div>
         <div class="floor"></div><div class="rug"></div><div class="bed"></div><div class="lamp">🪔</div>
-        <div class="pet-wrap" id="pet" aria-label="Твой котик">
-          <div class="tail"></div><div class="ears"><div class="ear"></div><div class="ear"></div></div>
-          <div class="head"><div class="hair"></div><div class="eye left"></div><div class="eye right"></div><div class="blush left"></div><div class="blush right"></div><div class="mouth"></div></div>
-          <div class="bodypet"><div class="scarf"></div></div>
+        <div class="aventurine-stage" id="pet" aria-label="Авантюрин — твой котик">
+          <svg id="aventurineModel" class="aventurine-model face-calm" viewBox="0 0 360 430" role="img" aria-label="Чиби Авантюрин с кошачьими ушками и пушистым хвостом">
+            <defs>
+              <linearGradient id="hairGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0cb"/><stop offset=".48" stop-color="#e8c99e"/><stop offset="1" stop-color="#c99d78"/></linearGradient>
+              <linearGradient id="coatTeal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#276c70"/><stop offset=".55" stop-color="#153d50"/><stop offset="1" stop-color="#10283c"/></linearGradient>
+              <linearGradient id="tailCream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4dd"/><stop offset="1" stop-color="#d9bda5"/></linearGradient>
+              <linearGradient id="eyeViolet" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b99cff"/><stop offset="1" stop-color="#58428f"/></linearGradient>
+            </defs>
+            <!-- fluffy curled tail -->
+            <path class="tail-sway" d="M239 326 C305 327 326 276 303 249 C286 228 263 247 278 264 C292 279 317 259 319 238 C324 203 287 194 268 215 C247 237 265 263 283 265" fill="none" stroke="#b9957d" stroke-width="42" stroke-linecap="round"/>
+            <path class="tail-sway" d="M239 326 C305 327 326 276 303 249 C286 228 263 247 278 264 C292 279 317 259 319 238 C324 203 287 194 268 215" fill="none" stroke="url(#tailCream)" stroke-width="34" stroke-linecap="round"/>
+            <path d="M288 226 Q300 215 312 226 M296 247 Q311 241 318 250" fill="none" stroke="#fff8e9" stroke-width="8" stroke-linecap="round"/>
+            <!-- ears -->
+            <path d="M91 126 Q69 43 112 57 Q145 72 153 126Z" fill="#d2ad91" stroke="#59465c" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M101 111 Q88 67 113 73 Q131 82 137 113Z" fill="#eebdcc"/>
+            <path d="M211 126 Q234 43 273 60 Q301 75 277 135Z" fill="#d2ad91" stroke="#59465c" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M232 113 Q250 72 271 80 Q284 91 265 119Z" fill="#eebdcc"/>
+            <!-- legs and shoes -->
+            <path d="M130 326 L123 377 Q121 393 143 396 L171 394 L176 363 L190 394 L221 395 Q243 391 234 374 L218 323Z" fill="#e8d9d4" stroke="#51445a" stroke-width="6"/>
+            <path d="M119 375 Q146 367 174 382 L173 401 Q145 410 117 399Z" fill="#142d40" stroke="#4b4055" stroke-width="6"/>
+            <path d="M183 380 Q211 368 239 378 L246 397 Q218 409 187 400Z" fill="#142d40" stroke="#4b4055" stroke-width="6"/>
+            <path d="M132 388 L159 390 M200 388 L228 390" stroke="#d7b46b" stroke-width="5" stroke-linecap="round"/>
+            <!-- body coat -->
+            <path d="M116 222 Q179 199 242 225 L262 334 Q220 359 105 337Z" fill="url(#coatTeal)" stroke="#51445a" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M142 225 L176 252 L156 337 L112 333Z" fill="#173247" stroke="#c7a15f" stroke-width="4"/>
+            <path d="M218 224 L186 253 L218 338 L258 331Z" fill="#102d43" stroke="#c7a15f" stroke-width="4"/>
+            <path d="M174 248 L188 248 L205 333 L169 333Z" fill="#f3e8d9" stroke="#51445a" stroke-width="4"/>
+            <path d="M177 261 L194 261 L188 275 L173 275Z" fill="#d8b15f"/>
+            <path d="M180 284 L196 284 L188 299Z" fill="#2b8a91" stroke="#d8b15f" stroke-width="3"/>
+            <!-- sleeves and hands -->
+            <path d="M111 238 Q79 249 86 292 L111 309 L139 277Z" fill="#153d50" stroke="#51445a" stroke-width="6"/>
+            <path d="M244 238 Q275 248 269 292 L245 309 L219 278Z" fill="#153d50" stroke="#51445a" stroke-width="6"/>
+            <path d="M84 288 Q95 278 111 292 L112 311 Q95 320 82 307Z" fill="#f1d7c6" stroke="#51445a" stroke-width="4"/>
+            <path d="M244 292 Q258 278 274 291 L275 307 Q260 320 243 311Z" fill="#f1d7c6" stroke="#51445a" stroke-width="4"/>
+            <!-- fluffy collar -->
+            <path d="M126 218 Q137 195 157 211 Q174 188 190 210 Q210 191 225 214 Q246 205 252 231 L231 253 Q212 241 196 252 Q177 239 159 253 Q140 239 123 248Z" fill="#fff3e5" stroke="#8f7778" stroke-width="5"/>
+            <path d="M140 222 Q150 211 161 226 M176 215 Q188 204 199 222 M216 218 Q229 212 235 228" fill="none" stroke="#d9c2b5" stroke-width="5" stroke-linecap="round"/>
+            <!-- head -->
+            <path d="M78 155 Q76 89 179 84 Q286 82 286 166 Q289 253 224 279 Q181 301 132 277 Q75 250 78 155Z" fill="#f2d6c1" stroke="#51445a" stroke-width="7"/>
+            <path d="M89 164 Q96 107 175 103 Q255 100 274 162 Q252 139 234 147 Q209 126 186 151 Q153 126 126 158 Q108 145 89 164Z" fill="url(#hairGold)" stroke="#59465c" stroke-width="6" stroke-linejoin="round"/>
+            <!-- hair side locks -->
+            <path d="M91 147 Q58 184 83 230 Q101 217 108 191 L119 236 Q137 211 129 174Z" fill="#d8b48f" stroke="#59465c" stroke-width="5"/>
+            <path d="M263 144 Q300 174 277 222 Q258 215 251 189 L242 230 Q224 208 234 171Z" fill="#d8b48f" stroke="#59465c" stroke-width="5"/>
+            <!-- fringe -->
+            <path d="M111 114 Q144 76 189 103 Q177 126 169 170 Q158 147 146 140 Q141 185 116 205 Q124 159 103 151Z" fill="#f5dfbd" stroke="#59465c" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M180 102 Q222 83 254 122 Q232 135 222 173 Q209 149 195 144 Q195 183 174 208 Q180 151 163 132Z" fill="#e9c99f" stroke="#59465c" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M130 112 Q147 96 162 102 M202 105 Q222 101 235 116" fill="none" stroke="#fff3dc" stroke-width="7" stroke-linecap="round"/>
+            <!-- face expressions -->
+            <g class="eyes eyes-calm">
+              <path d="M112 202 Q135 180 157 199 Q145 222 120 218Z" fill="#fff"/>
+              <path d="M199 199 Q222 180 246 200 L239 218 Q214 222 199 199Z" fill="#fff"/>
+              <ellipse cx="139" cy="204" rx="12" ry="15" fill="url(#eyeViolet)"/><ellipse cx="226" cy="204" rx="12" ry="15" fill="url(#eyeViolet)"/>
+              <ellipse cx="143" cy="199" rx="4" ry="5" fill="#fff"/><ellipse cx="230" cy="199" rx="4" ry="5" fill="#fff"/>
+              <path d="M111 198 Q134 180 158 196 M198 196 Q224 180 247 198" fill="none" stroke="#453750" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            <g class="eyes eyes-happy"><path d="M113 207 Q135 185 158 205 M198 205 Q222 185 245 207" fill="none" stroke="#59445c" stroke-width="8" stroke-linecap="round"/></g>
+            <g class="eyes eyes-surprised"><ellipse cx="138" cy="204" rx="13" ry="19" fill="#fff"/><ellipse cx="226" cy="204" rx="13" ry="19" fill="#fff"/><ellipse cx="139" cy="205" rx="8" ry="12" fill="url(#eyeViolet)"/><ellipse cx="226" cy="205" rx="8" ry="12" fill="url(#eyeViolet)"/></g>
+            <path d="M166 232 Q178 238 188 232" fill="none" stroke="#9c6f79" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="108" cy="231" rx="14" ry="6" fill="#e99db0" opacity=".55"/><ellipse cx="250" cy="231" rx="14" ry="6" fill="#e99db0" opacity=".55"/>
+            <!-- signature earrings -->
+            <path d="M96 237 L105 250 L96 264 L87 250Z" fill="#37a6b0" stroke="#d8b46b" stroke-width="3"/>
+            <path d="M264 237 L273 250 L264 264 L255 250Z" fill="#37a6b0" stroke="#d8b46b" stroke-width="3"/>
+            <!-- gold details -->
+            <path d="M145 277 L157 289 L145 301 L133 289Z M222 277 L234 289 L222 301 L210 289Z" fill="#e2bb6d"/>
+            <path d="M150 322 L168 326 M209 326 L228 322" stroke="#d6b36f" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <div class="pet-nameplate">Авантюрин <span>✦</span></div>
         </div>
-        <div class="pet-label" id="petLabel">Незнакомец ♡ · твой первый малыш</div>
+        <div class="pet-label" id="petLabel">Авантюрин ♡ · легендарный питомец</div>
       </div>
       <div class="room-actions">
         <button class="action" id="petBtn"><span>♡</span>Погладить</button>
@@ -240,8 +317,8 @@
   }
   document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.screen)));
   $('buyEgg').addEventListener('click',buyEgg);
-  $('petBtn').addEventListener('click',()=>{ $('pet').animate([{transform:'translate(-50%,0) scale(1)'},{transform:'translate(-50%,-12px) scale(1.04)'},{transform:'translate(-50%,0) scale(1)'}],{duration:520});toast('Мур-мур… кажется, ему приятно ♡');});
-  $('talkBtn').addEventListener('click',()=>toast('Малыш тихонько мяукнул в ответ ☁'));
+  $('petBtn').addEventListener('click',()=>{const model=$('aventurineModel');model.classList.remove('face-calm','face-surprised');model.classList.add('face-happy');$('pet').animate([{transform:'translateX(-50%) scale(1)'},{transform:'translateX(-50%) scale(1.06)'},{transform:'translateX(-50%) scale(1)'}],{duration:520});toast('Авантюрин довольно прикрыл глаза… ♡');setTimeout(()=>{model.classList.remove('face-happy');model.classList.add('face-calm');},1800);});
+  $('talkBtn').addEventListener('click',()=>{const model=$('aventurineModel');model.classList.remove('face-calm','face-happy');model.classList.add('face-surprised');toast('«Ну что, сыграем? ~ ♡»');setTimeout(()=>{model.classList.remove('face-surprised');model.classList.add('face-calm');},1800);});
   $('decorateBtn').addEventListener('click',()=>toast('Скоро здесь появятся обои и мебель ✿'));
   $('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))$('modalBackdrop').classList.remove('show');});
   renderNest();updateWallet();renderCollection();
