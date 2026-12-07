@@ -37,6 +37,7 @@ main{flex:1;min-height:0;position:relative}.screen{display:none;height:100%;min-
 .pet-anchor{position:absolute;left:50%;bottom:13%;width:min(63%,260px);height:73%;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 12px 9px #24162e66);animation:float 4s ease-in-out infinite;z-index:3}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
 .pet-svg{height:100%;width:100%;overflow:visible}.expression{display:none}.expression.calm{display:block}.pet-anchor.happy{animation:hop .55s ease}.pet-anchor.sleepy{animation:snooze 3s ease-in-out infinite}
+.pet-anchor{touch-action:pan-y;cursor:grab}.pet-anchor.petted{animation:petBounce .32s ease}.pet-anchor.petted .pet-svg .ear-left{animation:earPet .45s ease-in-out}.pet-anchor.petted .pet-svg .ear-right{animation:earPet .5s ease-in-out .06s}.pet-svg .expression{pointer-events:none}@keyframes petBounce{50%{translate:0 -8px;rotate:-2deg}}@keyframes earPet{0%,100%{rotate:0deg}35%{rotate:-13deg}70%{rotate:7deg}}
 .pet-svg .ear-left,.pet-svg .ear-right{transform-box:fill-box;transform-origin:50% 100%;animation:earIdle 5s ease-in-out infinite}.pet-svg .ear-right{animation-delay:1.2s}@keyframes earIdle{0%,88%,100%{rotate:0deg}92%{rotate:-5deg}96%{rotate:2deg}}
 @keyframes hop{50%{translate:0 -20px;rotate:4deg}}@keyframes snooze{50%{translate:0 2px;scale:.98}}
 .pet-tag{position:absolute;z-index:4;bottom:5%;left:50%;transform:translateX(-50%);white-space:nowrap;border:1px solid #fff8;background:#2c2348d9;border-radius:30px;padding:6px 13px;font-size:10px;font-weight:900;box-shadow:0 5px 18px #21142c55}
@@ -82,7 +83,7 @@ main{flex:1;min-height:0;position:relative}.screen{display:none;height:100%;min-
 .scorebox{border:1px solid #fff2;border-radius:12px;padding:8px 4px;text-align:center;background:#ffffff0b}
 .scorebox strong{display:block;font-size:15px}.scorebox small{font-size:8px;color:#c7b9d5}
 .helper-box{display:flex;align-items:center;gap:10px;border:1px solid #fff2;border-radius:16px;padding:10px;background:#ffffff0c;margin:12px 0}
-.helper-face{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#f6dfef,#bca8df);display:grid;place-items:center;color:#493454;font-size:25px;flex:none}
+.helper-face svg,.avatar-mini svg{width:100%;height:100%;display:block;overflow:hidden}.helper-face{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#f6dfef,#bca8df);display:grid;place-items:center;color:#493454;font-size:25px;flex:none}
 .helper-box strong{font-size:11px}.helper-box small{display:block;color:#c5b7d3;font-size:9px;line-height:1.4;margin-top:3px}
 .kitchen-step{border:1px solid #fff2;background:#ffffff0c;border-radius:15px;padding:12px;margin:9px 0}
 .kitchen-step strong{font-size:12px}.kitchen-step p{font-size:10px;color:#c5b7d3;margin:4px 0 9px}
@@ -179,7 +180,7 @@ main{flex:1;min-height:0;position:relative}.screen{display:none;height:100%;min-
 </div>
 <div class="pet-tag">✦ АВАНТЮРИН · ЛЕГЕНДАРНЫЙ</div>
 </div>
-<div class="pet-info"><div class="avatar-mini">♢</div><div class="info-main"><strong>Авантюрин</strong><small>Твой маленький авантюрист · 5 звёзд</small><div class="hearts"><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="mood" id="mood">♡ В настроении</div></div>
+<div class="pet-info"><div class="avatar-mini"><svg viewBox="22 12 280 260" aria-label="Авантюрин"><use href="#petModel"></use></svg></div><div class="info-main"><strong>Авантюрин</strong><small>Твой маленький авантюрист · 5 звёзд</small><div class="hearts"><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="mood" id="mood">♡ В настроении</div></div>
 <div class="actions"><button class="action" id="petBtn"><b>♡</b>Погладить</button><button class="action" id="talkBtn"><b>☁</b>Поговорить</button><button class="action" id="playBtn"><b>✧</b>Поиграть</button></div>
 <div class="nest-strip"><div class="egg-icon"></div><div class="nest-copy"><strong>Гнёздышко</strong><small id="nestSummary">Пока пусто — в лавке есть сюрприз</small></div><button class="tiny-link" id="nestGo">Открыть</button></div>
 </section>
@@ -208,7 +209,7 @@ main{flex:1;min-height:0;position:relative}.screen{display:none;height:100%;min-
 </div>
 <div class="game-screen" id="cafeGame">
  <div class="game-top"><button class="back-game" data-close-game>← Игры</button><div class="game-title">🍰 Котокафе</div><span class="eyebrow">Заказ №<span id="cafeOrderNo">1</span></span></div>
- <div class="helper-box"><div class="helper-face">♢</div><div><strong>Авантюрин — помощник</strong><small id="helperComment">Я на подхвате. Только скажи, что делать… или оставь меня наблюдать.</small></div></div>
+ <div class="helper-box"><div class="helper-face"><svg viewBox="22 12 280 260" aria-label="Авантюрин"><use href="#petModel"></use></svg></div><div><strong>Авантюрин — помощник</strong><small id="helperComment">Я на подхвате. Только скажи, что делать… или оставь меня наблюдать.</small></div></div>
  <div class="game-board"><div class="eyebrow">заказ посетителя</div><strong id="cafeOrderName" style="font-size:15px">Клубничный тортик</strong><p class="game-sub" id="cafeOrderDesc">Приготовь нежный десерт с кремом и клубникой.</p><div class="progress-track"><i id="cafeProgress"></i></div><small id="cafeStepLabel" style="font-size:9px;color:#c9b9d6">Шаг 1 из 4</small></div>
  <div class="kitchen-step"><strong id="cafeStepTitle">1. Подготовь ингредиенты</strong><p id="cafeStepText">Выбери подходящие продукты.</p><div class="kitchen-actions" id="cafeChoices"></div></div>
  <div class="kitchen-step"><strong>Что поручить Авантюрину?</strong><p>Можно ничего не поручать. Если попросишь помочь, он выполнит действие сам — иногда удачно, иногда не очень.</p><div class="kitchen-actions"><button id="helperNone">Пусть наблюдает</button><button id="helperDo">Помоги с этим шагом</button></div><small id="helperOutcome" style="display:block;color:#e8c9e6;font-size:9px;margin-top:7px"></small></div>
@@ -285,6 +286,8 @@ function finishCafe(){cafeState.finished=true;$('cafeProgress').style.width='100
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.game-screen').forEach(x=>x.classList.remove('open'));go(b.dataset.screen)});
 $('buyEgg').onclick=buy;$('nestGo').onclick=()=>go('shopScreen');
 $('petBtn').onclick=()=>{expression('happy','Хи-хи… ещё немного! ♡');$('mood').textContent='♡ Очень доволен'};
+// Direct touch petting with small ear and body reactions.
+(()=>{const pet=$('petAnchor');let active=false,lastX=0,lastY=0,strokes=0,petTimer;const react=()=>{pet.classList.remove('petted');void pet.offsetWidth;pet.classList.add('petted');clearTimeout(petTimer);petTimer=setTimeout(()=>pet.classList.remove('petted'),420);strokes++;if(strokes%5===0)expression('happy','Ха… вот это уже неплохо. ♡');else if(strokes%3===0)expression('surprised','Осторожнее с ушками…');else expression('happy','М-м. Продолжай, я не против.')};pet.addEventListener('pointerdown',e=>{active=true;lastX=e.clientX;lastY=e.clientY;try{pet.setPointerCapture(e.pointerId)}catch{}react()});pet.addEventListener('pointermove',e=>{if(!active)return;const d=Math.abs(e.clientX-lastX)+Math.abs(e.clientY-lastY);if(d>9){lastX=e.clientX;lastY=e.clientY;react()}});const stop=()=>{active=false};pet.addEventListener('pointerup',stop);pet.addEventListener('pointercancel',stop)})();
 $('talkBtn').onclick=()=>{expression('surprised','Ну что, сыграем? ~ ♡');$('mood').textContent='✧ Заинтересован'};
 $('playBtn').onclick=()=>{expression('happy','Ставлю на свою удачу! ✦');$('mood').textContent='✧ Игривый'};
 $('meetInvite').onclick=()=>{expression('happy','Я уже здесь. А где остальные?');toast('Авантюрин ждёт новых знакомых ♡')};
